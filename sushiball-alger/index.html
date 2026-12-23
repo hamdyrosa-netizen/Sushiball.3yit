@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SushiBall Alger — Le goût du Japon à Alger</title>
+  <meta name="description" content="Découvrez SushiBall Alger : restaurant japonais moderne et premium à Alger. Sushi signatures, sashimi frais, box du chef, wok, ramen et service Grab & Go." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%2310212B'/%3E%3Ccircle cx='20' cy='20' r='15' stroke='%23FFFFFF' stroke-width='1.2' fill='none' opacity='.85'/%3E%3Cline x1='8' y1='26' x2='30' y2='12' stroke='%23FFFFFF' stroke-width='1.1' opacity='.85'/%3E%3Ccircle cx='25' cy='14' r='5' fill='%23B8292F'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="has-announcement">
+  <!-- Bandeau d'annonce éditorial -->
+  <div class="announcement-bar" id="announcementBar" role="region" aria-label="Actualité SushiBall">
+    <span>Nouveau à Alger : nos formules <strong>Grab &amp; Go</strong> sont disponibles 7j/7. <a href="#menu" data-jump-category="entrees">Découvrir</a></span>
+    <button type="button" class="announcement-bar__close" id="closeAnnouncementBtn" aria-label="Masquer l’annonce">&times;</button>
+  </div>
+
+  <!-- =====================================================================
+       NAVBAR
+       ===================================================================== -->
+  <header class="navbar" id="navbar" role="banner">
+    <div class="container navbar__inner">
+      <a href="#accueil" class="brand" aria-label="SushiBall Alger — Accueil">
+        <svg class="brand__mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="20" cy="20" r="17" stroke="currentColor" stroke-width="1.2" opacity="0.85" />
+          <line x1="7" y1="27" x2="31" y2="11" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity="0.85" />
+          <line x1="11" y1="30" x2="34" y2="16" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity="0.85" />
+          <circle cx="26" cy="14" r="5" fill="#B8292F" />
+          <path d="M23 12.2C24.8 11.4 27 11.6 28.6 12.8" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round" opacity="0.85" />
+          <path d="M22.8 14.8C24.6 14 27.2 14.2 29 15.4" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round" opacity="0.65" />
+        </svg>
+        <span class="brand__text">
+          <span class="brand__name">SUSHIBALL</span>
+          <span class="brand__sub">Alger · سوشي بال</span>
+        </span>
+      </a>
+
+      <nav aria-label="Navigation principale">
+        <ul class="nav-links" id="desktopNav">
+          <li><a href="#accueil" class="active">Accueil</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#histoire">Notre histoire</a></li>
+          <li><a href="#restaurants">Restaurants</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn-order" id="openCartBtn" aria-label="Ouvrir le panier de commande">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+            <line x1="3" x2="21" y1="6" y2="6" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          <span class="btn-order__label">Commander</span>
+          <span class="btn-order__count" id="cartCount">0</span>
+        </button>
+
+        <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Ouvrir le menu mobile" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menu Mobile -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <ul class="mobile-menu__links">
+      <li><a href="#accueil" class="mobile-link">Accueil</a></li>
+      <li><a href="#incontournables" class="mobile-link">Incontournables</a></li>
+      <li><a href="#menu" class="mobile-link">Menu</a></li>
+      <li><a href="#histoire" class="mobile-link">Notre histoire</a></li>
+      <li><a href="#restaurants" class="mobile-link">Restaurants</a></li>
+      <li><a href="#contact" class="mobile-link">Contact</a></li>
+    </ul>
+    <button type="button" class="btn btn--primary" id="mobileOrderBtn">Commander maintenant</button>
+    <p class="mobile-menu__meta">Alger · Ouvert 7j/7 · 12h00 – 23h30</p>
+  </div>
+
+  <main>
+    <!-- ===================================================================
+         HERO SECTION + OCÉAN
+         =================================================================== -->
+    <section class="hero" id="accueil" aria-label="Bienvenue chez SushiBall Alger">
+      <canvas class="hero__canvas" id="oceanCanvas" aria-hidden="true"></canvas>
+      <div class="hero__glow" aria-hidden="true"></div>
+
+      <div class="hero__content">
+        <p class="hero__arabic" lang="ar" dir="rtl">سوشي بال — الجزائر</p>
+        <h1 class="hero__title">SUSHIBALL</h1>
+        <p class="hero__subtitle">Le goût du Japon à Alger</p>
+        <p class="hero__description">
+          Découvrez une expérience japonaise moderne où fraîcheur, créativité et savoir-faire se rencontrent.
+        </p>
+        <div class="hero__ctas">
+          <a href="#menu" class="btn btn--outline-light" id="heroMenuBtn">Découvrir le menu</a>
+          <button type="button" class="btn btn--primary" id="heroOrderBtn">Commander</button>
+        </div>
+
+        <a href="#incontournables" class="hero__scroll" aria-label="Défiler pour explorer">
+          <span>Scroll to explore</span>
+          <span class="hero__scroll-line" aria-hidden="true"></span>
+        </a>
+      </div>
+
+      <div class="hero__wave-divider" aria-hidden="true">
+        <svg viewBox="0 0 1440 110" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0,48 C240,104 480,10 720,56 C960,102 1200,18 1440,62 L1440,110 L0,110 Z" fill="rgba(255,255,255,0.22)" />
+          <path d="M0,68 C320,22 640,110 960,54 C1180,16 1340,68 1440,48 L1440,110 L0,110 Z" fill="#FFFFFF" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         MANIFESTO ÉDITORIAL (INSPIRATION BLUE SUSHI)
+         =================================================================== -->
+    <section class="manifesto" aria-label="Notre philosophie">
+      <div class="container manifesto__inner reveal">
+        <span class="eyebrow">SushiBall Alger</span>
+        <p class="manifesto__quote">
+          Célébrer des ingrédients <em>audacieux</em> et d’une fraîcheur absolue — là où la cuisine japonaise moderne, l’énergie d’Alger et le plaisir du partage se rencontrent.
+        </p>
+        <a href="#restaurants" class="manifesto__link">
+          Découvrir nos adresses <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Ruban cinétique éditorial -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span class="marquee__item">Fraîcheur du jour <span class="marquee__dot"></span></span>
+        <span class="marquee__item">Roulés à la minute <span class="marquee__dot"></span></span>
+        <span class="marquee__item">SushiBall Alger <span class="marquee__dot"></span></span>
+        <span class="marquee__item">سوشي بال <span class="marquee__dot"></span></span>
+        <span class="marquee__item">Créations Signatures <span class="marquee__dot"></span></span>
+        <span class="marquee__item">Grab &amp; Go <span class="marquee__dot"></span></span>
+        <span class="marquee__item">Fraîcheur du jour <span class="marquee__dot"></span></span>
+        <span class="marquee__item">Roulés à la minute <span class="marquee__dot"></span></span>
+        <span class="marquee__item">SushiBall Alger <span class="marquee__dot"></span></span>
+        <span class="marquee__item">سوشي بال <span class="marquee__dot"></span></span>
+        <span class="marquee__item">Créations Signatures <span class="marquee__dot"></span></span>
+        <span class="marquee__item">Grab &amp; Go <span class="marquee__dot"></span></span>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         PILIERS / SIGNATURE
+         =================================================================== -->
+    <section class="pillars" aria-label="Les engagements SushiBall">
+      <div class="container pillars__grid">
+        <div class="pillar reveal">
+          <span class="pillar__label">01 · Arrivage</span>
+          <strong class="pillar__value">Fraîcheur du jour</strong>
+          <span class="pillar__note">Saumon, dorade &amp; thon sélectionnés chaque matin</span>
+        </div>
+        <div class="pillar reveal">
+          <span class="pillar__label">02 · Atelier</span>
+          <strong class="pillar__value">Roulés à la minute</strong>
+          <span class="pillar__note">Riz vinaigré tempéré et découpe au couteau japonais</span>
+        </div>
+        <div class="pillar reveal">
+          <span class="pillar__label">03 · Signature</span>
+          <strong class="pillar__value">Créations originales</strong>
+          <span class="pillar__note">Du Nassau Roll au Crispy Rice caviar &amp; feuille d’or</span>
+        </div>
+        <div class="pillar reveal">
+          <span class="pillar__label">04 · Service</span>
+          <strong class="pillar__value">Alger · 7j/7</strong>
+          <span class="pillar__note">Sur place, Grab &amp; Go, livraison et traiteur</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         NOS INCONTOURNABLES
+         =================================================================== -->
+    <section class="section" id="incontournables">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header__copy">
+            <span class="eyebrow">Sélection du chef</span>
+            <h2 class="section-title">Nos <em>incontournables</em></h2>
+            <p class="section-lead">
+              Six signatures emblématiques qui définissent l’identité SushiBall : équilibre marin, textures contrastées et dressage d’auteur.
+            </p>
+          </div>
+          <a href="#menu" class="btn btn--outline-dark">Voir toute la carte</a>
+        </div>
+
+        <div class="highlights-grid" id="highlightsGrid">
+          <!-- Généré dynamiquement depuis menu-data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         MENU COMPLET INTERACTIF
+         =================================================================== -->
+    <section class="section section--porcelain menu-section" id="menu">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header__copy">
+            <span class="eyebrow">La Carte Officielle</span>
+            <h2 class="section-title">Le <em>Menu</em> SushiBall</h2>
+            <p class="section-lead">
+              L’intégralité de nos créations, préparées à la commande. Choisissez vos pièces, filtrez par envie et composez votre box en un clic.
+            </p>
+          </div>
+          <button type="button" class="btn btn--primary btn--small" id="menuOpenCartBtn">
+            Voir ma commande
+          </button>
+        </div>
+
+        <div class="menu-controls reveal">
+          <div class="menu-tabs-wrapper" role="tablist" aria-label="Catégories du menu">
+            <div class="menu-tabs" id="menuTabs">
+              <!-- Onglets générés dynamiquement -->
+            </div>
+          </div>
+
+          <div class="menu-toolbar">
+            <label class="menu-search" aria-label="Rechercher un plat dans le menu">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input type="search" id="menuSearchInput" placeholder="Rechercher : saumon, gyoza, ramen, dynamite..." />
+            </label>
+
+            <div class="menu-filters" role="group" aria-label="Filtres rapides">
+              <button type="button" class="filter-chip active" data-filter="all">Tout</button>
+              <button type="button" class="filter-chip" data-filter="signature">Signature</button>
+              <button type="button" class="filter-chip" data-filter="vege">Végé</button>
+              <button type="button" class="filter-chip" data-filter="epice">Épicé</button>
+              <button type="button" class="filter-chip" data-filter="cuit">Cuit</button>
+              <button type="button" class="filter-chip" data-filter="crispy">Crispy</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-groups" id="menuGroups">
+          <!-- Articles du menu générés dynamiquement -->
+        </div>
+
+        <!-- Bannière Grab & Go -->
+        <div class="grab-banner reveal">
+          <div class="grab-banner__media">
+            <img src="assets/images/dynamite-shrimp-collage.jpeg" alt="Dynamite Shrimp Grab and Go — crevettes, riz vinaigré et sauce dynamite maison" loading="lazy" />
+          </div>
+          <div class="grab-banner__content">
+            <span class="eyebrow eyebrow--light">Nouveau · Grab &amp; Go</span>
+            <h3 class="grab-banner__title">L’exigence SushiBall, à emporter partout à Alger.</h3>
+            <p class="grab-banner__text">
+              Dynamite Shrimp, Crispy Chicken Green Sauce et Poke Bowls préparés à la minute : l’alliance du croquant, de sauces signatures maison et du riz vinaigré encore tiède.
+            </p>
+            <div>
+              <button type="button" class="btn btn--primary" data-quick-add="ent-dynamite">Ajouter Dynamite Shrimp · 1 900 Da</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         NOTRE HISTOIRE
+         =================================================================== -->
+    <section class="section section--ocean" id="histoire">
+      <div class="container">
+        <div class="story-grid">
+          <div class="story-visuals reveal">
+            <div class="story-visuals__main">
+              <img src="assets/images/restaurant-interior.jpg" alt="Intérieur du restaurant SushiBall Alger : comptoir en chêne clair, arches blanches et céramique rose saumon" loading="lazy" />
+            </div>
+            <div class="story-visuals__inset">
+              <img src="assets/images/comptoir-sashimi.jpeg" alt="Les chefs SushiBall préparant les sashimis et rolls derrière le comptoir" loading="lazy" />
+            </div>
+          </div>
+
+          <div class="story-content reveal">
+            <span class="eyebrow eyebrow--ocean">Notre histoire</span>
+            <h2 class="section-title">Entre les vagues du <em>Japon</em> et la lumière d’Alger.</h2>
+            <p>
+              Né au cœur de la capitale algérienne, <strong>SushiBall</strong> imagine le restaurant japonais comme une maison de sérénité et de précision. Derrière notre comptoir en bois chaleureux, chaque tranche de saumon, chaque grain de riz vinaigré et chaque assaisonnement sont pensés pour révéler la pureté du produit marin.
+            </p>
+            <p>
+              Inspirés par les côtes méditerranéennes d’Alger — de la Grande Poste aux hauteurs de la ville — nous marions la rigueur des techniques nippones à une créativité généreuse et contemporaine : du sashimi le plus épuré aux rolls signatures les plus audacieux.
+            </p>
+
+            <div class="story-stats">
+              <div>
+                <div class="story-stat__num">80+</div>
+                <div class="story-stat__label">Recettes à la carte</div>
+              </div>
+              <div>
+                <div class="story-stat__num">100%</div>
+                <div class="story-stat__label">Préparé minute</div>
+              </div>
+              <div>
+                <div class="story-stat__num">7j/7</div>
+                <div class="story-stat__label">À Alger</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ENGAGEMENT OCÉANIQUE (INSPIRATION BLUE SUSHI "THE RIGHT WAY")
+         =================================================================== -->
+    <section class="ethos-band" aria-label="Notre engagement fraîcheur">
+      <svg class="ethos-band__wave" viewBox="0 0 1440 480" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M0,180 C280,80 560,290 880,170 C1160,70 1320,210 1440,140" fill="none" stroke="#FFFFFF" stroke-width="1.2" />
+        <path d="M0,260 C320,160 640,360 960,240 C1200,150 1340,280 1440,210" fill="none" stroke="#F4C4BC" stroke-width="1" />
+        <path d="M0,340 C260,250 580,430 920,310 C1180,220 1350,360 1440,290" fill="none" stroke="#D5E5EC" stroke-width="1.1" />
+      </svg>
+      <div class="container ethos-band__inner reveal">
+        <span class="eyebrow eyebrow--light">Esprit Marin · Fraîcheur &amp; Exigence</span>
+        <h2 class="ethos-band__title">La juste manière de vivre le <em>sushi</em>.</h2>
+        <p class="ethos-band__text">
+          Sélection rigoureuse des poissons du jour, riz vinaigré travaillé à température idéale, sauces préparées sur place et respect du geste japonais. Chaque pièce raconte une histoire de mer et de précision.
+        </p>
+        <div class="hero__ctas" style="margin-top:0.4rem;">
+          <a href="#menu" class="btn btn--outline-light">Explorer la carte</a>
+          <button type="button" class="btn btn--primary" data-quick-add="box-sig-24">Commander une Box</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ACTUALITÉS & NOUVEAUTÉS (STYLE "FEATURED")
+         =================================================================== -->
+    <section class="section section--porcelain" id="nouveautes">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header__copy">
+            <span class="eyebrow">SushiBall &amp; Plus</span>
+            <h2 class="section-title">À la <em>une</em></h2>
+            <p class="section-lead">
+              Nos nouveautés de saison, inspirations Grab &amp; Go et expériences sur mesure à découvrir chez SushiBall Alger.
+            </p>
+          </div>
+          <a href="#menu" class="btn btn--outline-dark">Voir la carte</a>
+        </div>
+
+        <div class="journal-grid reveal">
+          <article class="journal-card">
+            <div class="journal-card__media">
+              <img src="assets/images/grab-and-go-alger.jpeg" alt="Formules Grab and Go SushiBall Alger" loading="lazy" style="object-position: 50% 78%;" />
+            </div>
+            <div class="journal-card__body">
+              <span class="journal-card__meta">Nouveauté · Alger</span>
+              <h3 class="journal-card__title">Grab &amp; Go : la fraîcheur en mouvement</h3>
+              <p class="journal-card__desc">
+                Dynamite Shrimp et Crispy Chicken Green Sauce prêts à emporter, avec la même rigueur que derrière notre comptoir.
+              </p>
+              <a href="#menu" class="journal-card__link" data-jump-category="entrees">Découvrir <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="journal-card">
+            <div class="journal-card__media">
+              <img src="assets/images/crispy-rice-caviar.jpeg" alt="Crispy Rice Saumon et Caviar SushiBall" loading="lazy" />
+            </div>
+            <div class="journal-card__body">
+              <span class="journal-card__meta">Événements &amp; Traiteur</span>
+              <h3 class="journal-card__title">Buffets sushi &amp; créations d’auteur</h3>
+              <p class="journal-card__desc">
+                Crispy Rice saumon caviar, plateaux signatures et service de chef à domicile pour vos réceptions à Alger.
+              </p>
+              <a href="#contact" class="journal-card__link">Demander un devis <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="journal-card">
+            <div class="journal-card__media">
+              <img src="assets/images/sushiball-mochi.jpeg" alt="SushiBall Mochi artisanal" loading="lazy" style="object-position: 50% 78%;" />
+            </div>
+            <div class="journal-card__body">
+              <span class="journal-card__meta">Douceur Japonaise</span>
+              <h3 class="journal-card__title">Les Mochis SushiBall</h3>
+              <p class="journal-card__desc">
+                Terminez le repas en douceur avec nos mochis frais et fruits de saison, servis avec notre infusion maison.
+              </p>
+              <a href="#menu" class="journal-card__link" data-jump-category="snack-mochi">Voir les douceurs <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         GALERIE / L'ART DU COMPTOIR
+         =================================================================== -->
+    <section class="section" id="galerie">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header__copy">
+            <span class="eyebrow">Galerie</span>
+            <h2 class="section-title">L’art du <em>comptoir</em></h2>
+            <p class="section-lead">
+              Plongez dans l’atmosphère de nos préparations réelles : sashimis sur glace, plateaux alignés minute, mochis artisanaux et créations Grab &amp; Go.
+            </p>
+          </div>
+        </div>
+
+        <div class="gallery-grid reveal" id="galleryGrid">
+          <!-- Généré dynamiquement depuis menu-data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         RESTAURANTS
+         =================================================================== -->
+    <section class="section section--salmon" id="restaurants">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header__copy">
+            <span class="eyebrow">Nous retrouver</span>
+            <h2 class="section-title">Nos <em>adresses</em> à Alger</h2>
+            <p class="section-lead">
+              Installez-vous au comptoir pour une parenthèse apaisante ou commandez nos coffrets signatures pour vos dîners et événements.
+            </p>
+          </div>
+        </div>
+
+        <div class="locations-grid" id="locationsGrid">
+          <!-- Généré dynamiquement -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CONTACT & RÉSERVATION
+         =================================================================== -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <span class="eyebrow">Contact &amp; Réservation</span>
+            <h2 class="section-title">Réserver une <em>table</em> ou un événement.</h2>
+            <p class="section-lead">
+              Pour un dîner en tête-à-tête, une grande table ou un buffet sushi sur mesure à Alger, notre équipe vous répond avec soin.
+            </p>
+
+            <ul class="contact-list">
+              <li>
+                <span class="contact-list__label">Horaires</span>
+                <span class="contact-list__value">7j/7 · 12h00 – 23h30</span>
+              </li>
+              <li>
+                <span class="contact-list__label">Téléphone &amp; WhatsApp</span>
+                <span class="contact-list__value" id="contactPhone">+213 (0) 550 00 00 00</span>
+              </li>
+              <li>
+                <span class="contact-list__label">Email</span>
+                <span class="contact-list__value" id="contactEmail">contact@sushiball-alger.dz</span>
+              </li>
+              <li>
+                <span class="contact-list__label">Instagram</span>
+                <span class="contact-list__value" id="contactInstagram">@sushiball.alger</span>
+              </li>
+            </ul>
+          </div>
+
+          <form class="contact-form reveal" id="contactForm" novalidate>
+            <h3 class="contact-form__title">Envoyer une demande</h3>
+            <div class="form-row">
+              <div class="field">
+                <label for="contactName">Nom complet</label>
+                <input type="text" id="contactName" name="name" placeholder="Ex. Amine Benali" required />
+              </div>
+              <div class="field">
+                <label for="contactTel">Téléphone</label>
+                <input type="tel" id="contactTel" name="phone" placeholder="05XX XX XX XX" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="contactType">Objet</label>
+                <select id="contactType" name="type">
+                  <option value="reservation">Réservation de table</option>
+                  <option value="traiteur">Événement / Buffet Sushi</option>
+                  <option value="commande">Question sur une commande</option>
+                  <option value="autre">Autre demande</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="contactGuests">Convives (optionnel)</label>
+                <input type="number" id="contactGuests" name="guests" min="1" max="120" placeholder="Ex. 4" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="contactMsg">Message</label>
+              <textarea id="contactMsg" name="message" placeholder="Date souhaitée, heure, préférences ou allergies..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn--primary">Envoyer la demande</button>
+            <div class="form-feedback" id="contactFeedback" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+    <!-- ===================================================================
+         CLUB SUSHIBALL (INSPIRATION "JOIN THE SUSHI CLUB. SUBSCRIBE.")
+         =================================================================== -->
+    <div class="marquee marquee--club" aria-hidden="true">
+      <div class="marquee__track">
+        <span class="marquee__item">Rejoignez le Club SushiBall <span class="marquee__dot"></span></span>
+        <span class="marquee__item">Nouveautés &amp; Avant-premières <span class="marquee__dot"></span></span>
+        <span class="marquee__item">Alger · سوشي بال <span class="marquee__dot"></span></span>
+        <span class="marquee__item">Rejoignez le Club SushiBall <span class="marquee__dot"></span></span>
+        <span class="marquee__item">Nouveautés &amp; Avant-premières <span class="marquee__dot"></span></span>
+        <span class="marquee__item">Alger · سوشي بال <span class="marquee__dot"></span></span>
+      </div>
+    </div>
+
+    <section class="club-band" aria-label="Inscription au Club SushiBall">
+      <div class="container club-band__inner reveal">
+        <div class="club-band__copy">
+          <span class="eyebrow">Le Club SushiBall</span>
+          <h2 class="club-band__title">Recevez nos nouveautés avant tout le monde.</h2>
+          <p class="club-band__desc">Créations éphémères, soirées sushi et offres exclusives à Alger. Zéro spam, uniquement le meilleur de notre comptoir.</p>
+        </div>
+        <form class="club-form" id="clubForm" novalidate>
+          <label for="clubEmail" class="sr-only">Adresse e-mail</label>
+          <input type="email" id="clubEmail" name="email" placeholder="votre@email.com" required />
+          <button type="submit" class="btn btn--primary">S’inscrire</button>
+          <div class="club-feedback" id="clubFeedback" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       FOOTER
+       ===================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <a href="#accueil" class="brand" aria-label="SushiBall Alger">
+            <svg class="brand__mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="20" cy="20" r="17" stroke="#FFFFFF" stroke-width="1.2" opacity="0.85" />
+              <line x1="7" y1="27" x2="31" y2="11" stroke="#FFFFFF" stroke-width="1.1" stroke-linecap="round" opacity="0.85" />
+              <line x1="11" y1="30" x2="34" y2="16" stroke="#FFFFFF" stroke-width="1.1" stroke-linecap="round" opacity="0.85" />
+              <circle cx="26" cy="14" r="5" fill="#B8292F" />
+            </svg>
+            <span class="brand__text">
+              <span class="brand__name" style="color:#FFFFFF;">SUSHIBALL</span>
+              <span class="brand__sub" style="color:rgba(255,255,255,0.65);">Alger · سوشي بال</span>
+            </span>
+          </a>
+          <p class="footer__brand-desc">
+            Restaurant japonais moderne à Alger. Fraîcheur quotidienne, créations signatures et hospitalité inspirée de l’océan.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer__heading">Navigation</h4>
+          <ul class="footer__links">
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#incontournables">Incontournables</a></li>
+            <li><a href="#menu">La Carte</a></li>
+            <li><a href="#histoire">Notre histoire</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer__heading">La Carte</h4>
+          <ul class="footer__links">
+            <li><a href="#menu" data-jump-category="signatures">Nos Signatures</a></li>
+            <li><a href="#menu" data-jump-category="chef-crunchy">Rouleaux du Chef</a></li>
+            <li><a href="#menu" data-jump-category="box">Box &amp; Plateaux</a></li>
+            <li><a href="#menu" data-jump-category="chauds">Wok, Ramen &amp; Plats</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer__heading">Informations</h4>
+          <ul class="footer__links">
+            <li>Alger, Algérie</li>
+            <li>Ouvert 7j/7 · 12h00 – 23h30</li>
+            <li><a href="#contact">Réserver une table</a></li>
+            <li><a href="#restaurants">Événements &amp; Traiteur</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>© 2026 SushiBall Alger. Tous droits réservés.</p>
+        <p>Le goût du Japon à Alger</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       PANIER / DRAWER DE COMMANDE
+       ===================================================================== -->
+  <div class="backdrop" id="cartBackdrop" aria-hidden="true"></div>
+  <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle">
+    <div class="cart-drawer__header">
+      <h2 class="cart-drawer__title" id="cartDrawerTitle">Votre commande</h2>
+      <button type="button" class="icon-close" id="closeCartBtn" aria-label="Fermer le panier">&times;</button>
+    </div>
+
+    <div class="cart-drawer__body" id="cartBody">
+      <!-- Contenu du panier -->
+    </div>
+
+    <div class="cart-drawer__footer" id="cartFooter">
+      <!-- Totaux & Validation -->
+    </div>
+  </aside>
+
+  <!-- Lightbox Galerie -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Aperçu de la photo">
+    <button type="button" class="lightbox__close" id="lightboxClose" aria-label="Fermer l’aperçu">&times;</button>
+    <img class="lightbox__img" id="lightboxImg" src="" alt="" />
+    <div class="lightbox__caption" id="lightboxCaption"></div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast__dot" aria-hidden="true"></span>
+    <span id="toastText">Ajouté à votre commande</span>
+  </div>
+
+  <script src="menu-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
